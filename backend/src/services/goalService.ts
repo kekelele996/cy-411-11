@@ -61,7 +61,7 @@ export class GoalService {
     goal.targetValue = input.targetValue ? String(input.targetValue) : goal.targetValue;
     goal.periodType = input.periodType ?? goal.periodType;
     goal.startDate = input.startDate ? dayjs(input.startDate).format('YYYY-MM-DD') : goal.startDate;
-    goal.endDate = input.startDate ? dayjs(input.startDate).format('YYYY-MM-DD') : goal.endDate;
+    goal.endDate = input.endDate ? dayjs(input.endDate).format('YYYY-MM-DD') : goal.endDate;
     goal.status = input.status ?? goal.status;
     if (!Object.values(GoalStatus).includes(goal.status)) {
       throw new AppError(ErrorCodes.GOAL_STATUS_INVALID, `Goal[id=${id}] update failed: status invalid`);

@@ -104,7 +104,7 @@ export class ActivityService {
   }
 
   async summarize(userId: number, start: string, end: string) {
-    const rows = await this.list(userId, undefined, dayjs(start).add(1, 'day').format('YYYY-MM-DD'), end);
+    const rows = await this.list(userId, undefined, dayjs(start).format('YYYY-MM-DD'), end);
     const total = rows.reduce((sum, row) => sum + Number(row.carbonValue), 0);
     const byCategory = Object.values(ActivityCategory).map((category) => ({
       category,
